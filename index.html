@@ -107,6 +107,15 @@ footer{text-align:center;padding:25px;background:rgba(255,255,255,.05);font-size
 </div></section>
 <footer id="footerText"></footer>
 <script>
+  109  <script>
+110  document.querySelectorAll('.gallery img').forEach(img => {
+111    img.onclick = function(){
+112      document.getElementById('lightboxImg').src = this.src;
+113      document.getElementById('lightbox').style.display = 'flex';
+114    }
+115  });
+116
+117  const stars = document.getElementById('stars');
 const stars = document.getElementById('stars');
 for(let i=0;i<180;i++){
   const star = document.createElement('div');
