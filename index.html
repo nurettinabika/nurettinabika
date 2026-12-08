@@ -358,24 +358,124 @@ background:
 rgba(255,255,255,.05);
 }
 
-@media(max-width:768px){
+@media (max-width:768px){
+
+html,
+body{
+overflow-x:hidden;
+}
+
+/* Language */
+
+.lang{
+position:fixed;
+top:10px;
+left:10px;
+display:flex;
+gap:4px;
+z-index:1000;
+}
+
+.lang button{
+padding:6px 8px;
+font-size:11px;
+}
+
+/* Navigation */
+
+nav{
+position:fixed;
+top:55px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:5px;
+width:95%;
+z-index:1000;
+}
+
+nav a{
+font-size:12px;
+padding:8px 10px;
+margin:0;
+}
+
+/* Profile */
+
+.profile{
+width:120px;
+height:120px;
+}
+
+/* Titles */
 
 h1{
-font-size:38px;
+font-size:32px;
+line-height:1.2;
 }
+
+h2{
+font-size:24px;
+}
+
+.subtitle{
+font-size:15px;
+}
+
+/* Cards */
+
+.card{
+width:95%;
+padding:25px 20px;
+}
+
+/* Sections */
+
+section{
+padding:120px 15px 40px;
+min-height:auto;
+}
+
+/* CV */
 
 .cv-grid{
 grid-template-columns:1fr;
 }
 
-.gallery img{
-width:100%;
+/* Gallery */
+
+.gallery{
+flex-direction:column;
+align-items:center;
 }
 
+.gallery img{
+width:100%;
+max-width:320px;
+height:auto;
+}
+
+/* Buttons */
+
+.btn{
+display:block;
+width:100%;
+max-width:280px;
+margin:10px auto;
+}
+
+/* Moon */
+
 .moon{
-right:30px;
-width:80px;
-height:80px;
+width:60px;
+height:60px;
+top:110px;
+right:10px;
+opacity:.8;
+}
+
 }
 }
 
