@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nurettin ABIKA</title>
-<meta name="description" content="Nurettin ABIKA - French Language Graduate">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Bookman Old Style','Bookman',Georgia,serif;scroll-behavior:smooth;}
 body{background:linear-gradient(180deg,#020617,#081223,#0f172a);color:white;overflow-x:hidden;}
@@ -23,9 +22,8 @@ nav a{text-decoration:none;color:white;padding:10px 15px;margin-left:8px;backgro
 section{display:flex;align-items:center;justify-content:center;padding:60px 20px;}
 .card{width:100%;max-width:900px;padding:40px;background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border-radius:25px;box-shadow:0 0 30px rgba(255,255,255,.08);text-align:center;line-height:1.6;}
 .profile{width:140px;height:140px;object-fit:cover;border-radius:50%;border:4px solid white;margin-bottom:20px;}
-h1{font-size:42px;margin-bottom:10px;font-weight:700;letter-spacing:0.5px;}
+h1{font-size:42px;margin-bottom:10px;font-weight:700;}
 h2{font-size:24px;margin-bottom:20px;font-weight:700;}
-h3{font-weight:700;}
 .subtitle{font-size:16px;opacity:.9;font-weight:400;}
 #aboutText,#experienceText,#eduText,#skillText{font-size:15px;font-weight:400;line-height:1.6;text-align:center;}
 .cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;}
@@ -33,28 +31,12 @@ h3{font-weight:700;}
 .btn{display:inline-block;padding:12px 20px;margin:10px;border-radius:30px;color:white;text-decoration:none;font-weight:bold;}
 .mail{background:#2563eb;}.linkedin{background:#0A66C2;}.cv{background:#16a34a;}
 .gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;}
-.gallery img{width:250px;height:180px;object-fit:cover;border-radius:15px;transition:.3s;}
+.gallery img{width:250px;height:180px;object-fit:cover;border-radius:15px;transition:.3s;cursor:pointer;}
 .gallery img:hover{transform:scale(1.05);}
+#lightbox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:9999;justify-content:center;align-items:center;}
+#lightbox img{max-width:90%;max-height:90%;border-radius:15px;}
 footer{text-align:center;padding:25px;background:rgba(255,255,255,.05);font-size:14px;}
 @media(max-width:768px){h1{font-size:32px;}.profile{width:120px;height:120px;}.cv-grid{grid-template-columns:1fr;}.gallery img{width:100%;max-width:320px;height:auto;}.btn{display:block;max-width:280px;margin:10px auto;}.moon{right:10px;top:120px;width:45px;height:45px;}nav{top:55px;left:50%;transform:translateX(-50%);width:95%;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;}nav a{margin:0;font-size:12px;}}
-#lightbox{
-  display:none;
-  position:fixed;
-  top:0; left:0;
-  width:100%; height:100%;
-  background:rgba(0,0,0,0.9);
-  z-index:9999;
-  justify-content:center;
-  align-items:center;
-}
-#lightbox img{
-  max-width:90%;
-  max-height:90%;
-  border-radius:15px;
-}
-.gallery img{
-  cursor:pointer;
-}
 </style>
 </head>
 <body>
@@ -106,16 +88,16 @@ footer{text-align:center;padding:25px;background:rgba(255,255,255,.05);font-size
 <a href="cv.pdf" class="btn cv">📄 Download CV</a>
 </div></section>
 <footer id="footerText"></footer>
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightboxImg" src="">
+</div>
 <script>
-  109  <script>
-110  document.querySelectorAll('.gallery img').forEach(img => {
-111    img.onclick = function(){
-112      document.getElementById('lightboxImg').src = this.src;
-113      document.getElementById('lightbox').style.display = 'flex';
-114    }
-115  });
-116
-117  const stars = document.getElementById('stars');
+document.querySelectorAll('.gallery img').forEach(img => {
+  img.onclick = function(){
+    document.getElementById('lightboxImg').src = this.src;
+    document.getElementById('lightbox').style.display = 'flex';
+  }
+});
 const stars = document.getElementById('stars');
 for(let i=0;i<180;i++){
   const star = document.createElement('div');
@@ -187,8 +169,5 @@ async function setLang(lang){
 }
 setLang(localStorage.getItem("lang") || "en");
 </script>
-  <div id="lightbox" onclick="this.style.display='none'">
-  <img id="lightboxImg" src="">
-</div>
 </body>
 </html>
