@@ -37,6 +37,24 @@ h3{font-weight:700;}
 .gallery img:hover{transform:scale(1.05);}
 footer{text-align:center;padding:25px;background:rgba(255,255,255,.05);font-size:14px;}
 @media(max-width:768px){h1{font-size:32px;}.profile{width:120px;height:120px;}.cv-grid{grid-template-columns:1fr;}.gallery img{width:100%;max-width:320px;height:auto;}.btn{display:block;max-width:280px;margin:10px auto;}.moon{right:10px;top:120px;width:45px;height:45px;}nav{top:55px;left:50%;transform:translateX(-50%);width:95%;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;}nav a{margin:0;font-size:12px;}}
+#lightbox{
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.9);
+  z-index:9999;
+  justify-content:center;
+  align-items:center;
+}
+#lightbox img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:15px;
+}
+.gallery img{
+  cursor:pointer;
+}
 </style>
 </head>
 <body>
