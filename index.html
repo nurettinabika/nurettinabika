@@ -25,7 +25,7 @@ section{display:flex;align-items:center;justify-content:center;padding:60px 20px
 h1{font-size:42px;margin-bottom:10px;font-weight:700;}
 h2{font-size:24px;margin-bottom:20px;font-weight:700;}
 .subtitle{font-size:16px;opacity:.9;font-weight:400;}
-#aboutText,#experienceText,#eduText,#skillText{font-size:15px;font-weight:400;line-height:1.6;text-align:center;}
+#aboutText,#langText,#eduText,#skillText{font-size:15px;font-weight:400;line-height:1.6;text-align:center;}
 .cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;}
 .cv-box{background:rgba(255,255,255,.08);padding:20px;border-radius:15px;}
 .btn{display:inline-block;padding:12px 20px;margin:10px;border-radius:30px;color:white;text-decoration:none;font-weight:bold;}
@@ -59,28 +59,17 @@ footer{text-align:center;padding:25px;background:rgba(255,255,255,.05);font-size
 <img src="profile.jpeg" class="profile" alt="Profile">
 <h1>Nurettin ABIKA</h1>
 <p id="welcome" class="subtitle"></p>
-<p id="translating" style="font-size:13px;opacity:.6;margin-top:10px;display:none;">Translating... ⏳</p>
 </div></section>
 <section id="about"><div class="card">
 <h2 id="aboutTitle">About Me</h2>
 <p id="aboutText"></p>
 </div></section>
 <section id="cv"><div class="card">
-<h2>Curriculum Vitae</h2>
+<h2 id="cvTitle">Curriculum Vitae</h2>
 <div class="cv-grid">
 <div class="cv-box"><h3 id="eduTitle">Education</h3><p id="eduText"></p></div>
 <div class="cv-box"><h3 id="skillTitle">Technical Skills</h3><p id="skillText"></p></div>
-<div class="cv-box">
-
-<h3>Languages</h3>
-
-<p>
-Turkish 🇹🇷<br>
-English 🇬🇧<br>
-French 🇫🇷
-</p>
-
-</div>
+<div class="cv-box"><h3 id="langTitle">Languages</h3><p id="langText"></p></div>
 <div class="cv-box"><h3 id="dlTitle">Download CV</h3><a href="cv.pdf" style="color:#facc15;">Open CV</a></div>
 </div></div></section>
 <section id="gallery"><div class="card">
@@ -93,15 +82,10 @@ French 🇫🇷
 </div></div></section>
 <section id="contact"><div class="card">
 <h2 id="contactTitle">Contact</h2>
-  
-<p style="margin-bottom:20px; opacity:.85; max-width:600px; margin-left:auto; margin-right:auto; line-height:1.7;">
-Always open to new opportunities,
-meaningful connections, and cultural exchange.
-</p>
-
+<p id="contactText" style="margin-bottom:20px;opacity:.85;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.7;">Always open to new opportunities, meaningful connections, and cultural exchange.</p>
 <a href="#" id="contactBtn" class="btn mail">📧 Contact Me</a>
 <a href="https://www.linkedin.com/in/nurettin-abika-19269019a/" target="_blank" class="btn linkedin">💼 LinkedIn</a>
-  <a href="https://wa.me/971502789470?text=Merhaba%20Nurettin%2C%20sitenizi%20g%C3%B6rd%C3%BCm" target="_blank" class="btn" style="background:#25D366;">💬 WhatsApp</a>
+<a href="https://wa.me/971502789470?text=Merhaba%20Nurettin%2C%20sitenizi%20g%C3%B6rd%C3%BCm" target="_blank" class="btn" style="background:#25D366;">💬 WhatsApp</a>
 <a href="cv.pdf" class="btn cv">📄 Download CV</a>
 </div></section>
 <footer id="footerText"></footer>
@@ -128,61 +112,78 @@ for(let i=0;i<180;i++){
 document.getElementById("contactBtn").addEventListener("click",function(){
   window.location.href="mailto:nurettinabika@gmail.com";
 });
-const source = {
-  welcome:"French Language Graduate • Linux User • Multilingual Communication Enthusiast",
+const data = {
+en:{
+  welcome:"French Language Graduate • Multilingual Communication Enthusiast",
   about:"About Me",
   content:"I am a graduate of French Language and Literature with a strong interest in multilingual communication, culture and lifelong learning. I live in Ras Al Khaimah. I love working with computers. I am opening a new page in my life and building my own path. My tea will be strong, my dreams will be big.",
-  eduTitle:"Education",
-  eduText:"French Language Graduate",
-  skillTitle:"Technical Skills",
-  skillText:"Debian KDE Linux User, Software Installation & Configuration, System Setup & Maintenance, Computer Troubleshooting, Internet & Productivity Tools",
-  expTitle:"Experience",
-  experienceText:"Academic projects, language studies, technology-related activities and self-directed learning.",
+  cvTitle:"Curriculum Vitae",
+  eduTitle:"Education", eduText:"French Language Graduate",
+  skillTitle:"Technical Skills", skillText:"Debian KDE Linux User, Software Installation & Configuration, System Setup & Maintenance, Computer Troubleshooting, Internet & Productivity Tools",
+  langTitle:"Languages", langText:"🇹🇷 Turkish — Native<br>🇬🇧 English — Advanced<br>🇫🇷 French — Fluent",
   dlTitle:"Download CV",
   galleryTitle:"Gallery",
   contactTitle:"Contact",
+  contactText:"Always open to new opportunities, meaningful connections, and cultural exchange.",
   footer:"Designed & Developed by Nurettin ABIKA © 2026",
   home:"Home", navabout:"About", cv:"CV", gallery:"Gallery", contact:"Contact"
-};
-const cache = {};
-async function translate(text, to){
-  if(to==='en') return text;
-  const key = to + '|' + text;
-  if(cache[key]) return cache[key];
-  try{
-    const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|${to}`);
-    const data = await res.json();
-    const out = data.responseData.translatedText || text;
-    cache[key]=out;
-    return out;
-  }catch(e){ return text; }
+},
+tr:{
+  welcome:"Fransız Dili Mezunu • Çok Dilli İletişim Meraklısı",
+  about:"Hakkımda",
+  content:"Fransız Dili ve Edebiyatı mezunuyum. Çok dilli iletişime, kültüre ve hayat boyu öğrenmeye büyük ilgi duyuyorum. Ras Al Khaimah'da yaşıyorum. Bilgisayarlarla çalışmayı seviyorum. Hayatımda yeni bir sayfa açıyor ve kendi yolumu inşa ediyorum. Çayım demli olacak, hayallerim büyük olacak.",
+  cvTitle:"Özgeçmiş",
+  eduTitle:"Eğitim", eduText:"Fransız Dili Mezunu",
+  skillTitle:"Teknik Beceriler", skillText:"Debian KDE Linux Kullanıcısı, Yazılım Kurulumu ve Yapılandırması, Sistem Kurulumu ve Bakımı, Bilgisayar Sorun Giderme, İnternet ve Verimlilik Araçları",
+  langTitle:"Diller", langText:"🇹🇷 Türkçe — Anadil<br>🇬🇧 İngilizce — İleri Seviye<br>🇫🇷 Fransızca — Akıcı",
+  dlTitle:"CV İndir",
+  galleryTitle:"Galeri",
+  contactTitle:"İletişim",
+  contactText:"Yeni fırsatlara, anlamlı bağlantılara ve kültürel paylaşıma her zaman açığım.",
+  footer:"Nurettin ABIKA tarafından tasarlandı © 2026",
+  home:"Anasayfa", navabout:"Hakkımda", cv:"CV", gallery:"Galeri", contact:"İletişim"
+},
+fr:{
+  welcome:"Diplômé en Langue Française • Passionné de Communication Multilingue",
+  about:"À propos de moi",
+  content:"Je suis diplômé en Langue et Littérature Françaises avec un grand intérêt pour la communication multilingue, la culture et l'apprentissage tout au long de la vie. Je vis à Ras Al Khaimah. J'aime travailler avec les ordinateurs. J'ouvre une nouvelle page de ma vie et je construis mon propre chemin. Mon thé sera fort, mes rêves seront grands.",
+  cvTitle:"Curriculum Vitae",
+  eduTitle:"Éducation", eduText:"Diplômé en Langue Française",
+  skillTitle:"Compétences Techniques", skillText:"Utilisateur Debian KDE Linux, Installation et Configuration de Logiciels, Installation et Maintenance de Systèmes, Dépannage Informatique, Outils Internet et de Productivité",
+  langTitle:"Langues", langText:"🇹🇷 Turc — Langue maternelle<br>🇬🇧 Anglais — Avancé<br>🇫🇷 Français — Courant",
+  dlTitle:"Télécharger CV",
+  galleryTitle:"Galerie",
+  contactTitle:"Contact",
+  contactText:"Toujours ouvert aux nouvelles opportunités, aux rencontres enrichissantes et aux échanges culturels.",
+  footer:"Conçu et développé par Nurettin ABIKA © 2026",
+  home:"Accueil", navabout:"À propos", cv:"CV", gallery:"Galerie", contact:"Contact"
 }
-async function setLang(lang){
+};
+function setLang(lang){
   localStorage.setItem("lang",lang);
   document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('active'));
   document.getElementById('btn-'+lang).classList.add('active');
-  if(lang !== 'en') document.getElementById('translating').style.display='block';
-  const t = {};
-  for(const key in source){ t[key] = await translate(source[key], lang); }
+  const t = data[lang];
   document.getElementById("welcome").innerHTML=t.welcome;
   document.getElementById("aboutTitle").innerHTML=t.about;
   document.getElementById("aboutText").innerHTML=t.content;
+  document.getElementById("cvTitle").innerHTML=t.cvTitle;
   document.getElementById("eduTitle").innerHTML=t.eduTitle;
   document.getElementById("eduText").innerHTML=t.eduText;
   document.getElementById("skillTitle").innerHTML=t.skillTitle;
   document.getElementById("skillText").innerHTML=t.skillText;
-  document.getElementById("expTitle").innerHTML=t.expTitle;
-  document.getElementById("experienceText").innerHTML=t.experienceText;
+  document.getElementById("langTitle").innerHTML=t.langTitle;
+  document.getElementById("langText").innerHTML=t.langText;
   document.getElementById("dlTitle").innerHTML=t.dlTitle;
   document.getElementById("galleryTitle").innerHTML=t.galleryTitle;
   document.getElementById("contactTitle").innerHTML=t.contactTitle;
+  document.getElementById("contactText").innerHTML=t.contactText;
   document.getElementById("footerText").innerHTML=t.footer;
   document.getElementById("navHome").innerHTML=t.home;
   document.getElementById("navAbout").innerHTML=t.navabout;
   document.getElementById("navCv").innerHTML=t.cv;
   document.getElementById("navGallery").innerHTML=t.gallery;
   document.getElementById("navContact").innerHTML=t.contact;
-  document.getElementById('translating').style.display='none';
 }
 setLang(localStorage.getItem("lang") || "en");
 </script>
